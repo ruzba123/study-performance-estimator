@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate exam performance, track study progress and get practical revision recommendations.">
+  <title>Study Performance Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>Study<span class="brand-light">wise</span><small>PERFORMANCE ESTIMATOR</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#dashboard" data-section="dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#estimator" data-section="estimator"><span>＋</span> Performance estimator</a>
+      <a class="nav-link" href="#progress" data-section="progress"><span>↗</span> My progress</a>
+      <a class="nav-link" href="#recommendations" data-section="recommendations"><span>✧</span> Recommendations</a>
+      <a class="nav-link" href="#settings" data-section="settings"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-note"><div class="note-icon">✦</div><strong>Small steps add up.</strong><p>Consistent revision helps you build confidence before exam day.</p></div>
+    <div class="sidebar-footer">STUDYWISE · YOUR STUDY SPACE</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+      <div><p class="eyebrow" id="todayLabel">YOUR LEARNING OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="topbar-right"><span class="status-dot"></span><span>Saved on this device</span></div>
+    </header>
+
+    <section class="page-section active-section" id="dashboard">
+      <div class="welcome-row">
+        <div><p class="eyebrow">STAY ON TRACK</p><h2>Your progress, at a glance.</h2><p class="muted">Use your recent results and study habits to plan your next steps.</p></div>
+        <a class="primary-btn" href="#estimator">＋ New estimate</a>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Latest estimate</span><span class="stat-icon purple">◎</span></div><strong id="dashEstimate">—</strong><small id="dashSubject">No estimate yet</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Practice average</span><span class="stat-icon blue">▤</span></div><strong id="dashPractice">—</strong><small>Across recorded practice tests</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Homework completed</span><span class="stat-icon green">✓</span></div><strong id="dashHomework">—</strong><small>Based on your latest entry</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Days until exam</span><span class="stat-icon orange">◷</span></div><strong id="dashDays">—</strong><small>From your latest estimate</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">LATEST RESULT</p><h3>Estimated performance</h3></div><a href="#progress" class="text-link">View history →</a></div>
+          <div class="estimate-display"><div class="donut" id="dashDonut"><span id="dashDonutValue">—</span></div><div><strong id="dashStatus">No result available</strong><p class="muted" id="dashTargetText">Create an estimate to see how you are tracking towards your target.</p></div></div>
+          <div class="bar-label"><span>Estimated score</span><b id="dashScoreLabel">—</b></div><div class="progress-track"><div class="progress-fill purple-fill" id="dashScoreBar"></div></div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">QUICK ACTION</p><h3>Keep your progress updated</h3></div><span class="stat-icon purple">✦</span></div><p class="muted">Add a new practice result or update your study habits to make your estimate more useful.</p><a href="#estimator" class="secondary-btn full-btn">Update my information</a><div class="mini-tip"><b>Remember</b><span>Estimates are guides, not guaranteed exam results.</span></div></article>
+      </div>
+      <article class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR RECORDS</p><h3>Recent estimates</h3></div><a href="#progress" class="text-link">See all →</a></div><div id="dashRecent" class="empty-state">Your saved estimates will appear here.</div></article>
+    </section>
+
+    <section class="page-section" id="estimator">
+      <div class="section-intro"><p class="eyebrow">PERFORMANCE ESTIMATOR</p><h2>Build your study snapshot.</h2><p class="muted">Enter your current results and study habits. You can add as many test results as you need.</p></div>
+      <form id="estimatorForm" novalidate>
+        <div class="form-layout">
+          <div class="form-main">
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">01</span><div><h3>Subject details</h3><p class="muted">What are you preparing for?</p></div></div>
+              <div class="field-grid">
+                <label>Subject name<input id="subject" name="subject" type="text" placeholder="e.g. Mathematics" required maxlength="60"></label>
+                <label>Year level<select id="yearLevel" name="yearLevel" required><option value="">Select year</option><option>Year 7</option><option>Year 8</option><option>Year 9</option><option>Year 10</option><option>Year 11</option><option>Year 12</option><option>Other</option></select></label>
+                <label class="wide-field">Exam or assessment title<input id="examName" type="text" placeholder="e.g. End-of-year examination" maxlength="80"></label>
+              </div>
+            </article>
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">02</span><div><h3>Previous test scores</h3><p class="muted">Add results from completed assessments.</p></div></div>
+              <div id="previousTests" class="test-list"></div><button type="button" class="add-btn" id="addPrevious">＋ Add previous test</button>
+            </article>
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">03</span><div><h3>Target grades</h3><p class="muted">Set a goal for your upcoming exam.</p></div></div>
+              <div class="field-grid">
+                <label>Target exam score (%)<input id="targetScore" type="number" min="0" max="100" step="0.1" value="80" required></label>
+                <label>Target grade<select id="targetGrade"><option>A</option><option>A−</option><option>B</option><option>C</option><option>D</option><option>Pass</option></select></label>
+                <label>Current grade (optional)<select id="currentGrade"><option value="">Not sure</option><option>A</option><option>A−</option><option>B</option><option>C</option><option>D</option><option>Pass</option></select></label>
+              </div>
+            </article>
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">04</span><div><h3>Study habits</h3><p class="muted">Estimate your usual weekly routine.</p></div></div>
+              <div class="field-grid">
+                <label>Study hours per week<input id="studyHours" type="number" min="0" max="80" step="0.5" value="5" required></label>
+                <label>Study days per week<input id="studyDays" type="number" min="0" max="7" step="1" value="4" required></label>
+                <label>Homework completed (%)<input id="homeworkPercent" type="number" min="0" max="100" value="80" required></label>
+                <label>Completed assignments<input id="completedAssignments" type="number" min="0" max="500" value="8"></label>
+                <label>Outstanding assignments<input id="outstandingAssignments" type="number" min="0" max="500" value="2"></label>
+              </div>
+            </article>
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">05</span><div><h3>Practice test results</h3><p class="muted">Practice results help show your recent performance.</p></div></div>
+              <div id="practiceTests" class="test-list"></div><button type="button" class="add-btn" id="addPractice">＋ Add practice test</button>
+            </article>
+            <article class="panel form-panel"><div class="form-title"><span class="step-number">06</span><div><h3>Exam preparation</h3><p class="muted">Tell us how much time you have left.</p></div></div>
+              <div class="field-grid">
+                <label>Exam date (optional)<input id="examDate" type="date"></label>
+                <label>Days remaining<input id="daysRemaining" type="number" min="0" max="1000" placeholder="e.g. 24"></label>
+                <label class="wide-field">Preparation progress <output id="prepOutput">50%</output><input id="prepProgress" type="range" min="0" max="100" value="50"></label>
+              </div>
+            </article>
+            <p class="form-error" id="formError" role="alert"></p>
+            <div class="form-actions"><button type="reset" class="secondary-btn" id="resetForm">Clear form</button><button type="submit" class="primary-btn">Calculate my estimate →</button></div>
+          </div>
+          <aside class="form-aside"><div class="aside-card"><span class="aside-symbol">✧</span><h3>Better data, more useful guidance.</h3><p>Use real scores where possible. If you do not have a result for a section, leave it blank rather than guessing.</p><hr><b>How the estimate works</b><p>Test performance is the main factor. Study routine, homework completion and preparation progress adjust the result modestly.</p></div></aside>
+        </div>
+      </form>
+      <div id="resultPanel" class="panel result-panel hidden" aria-live="polite">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR RESULT</p><h3>Estimated exam performance</h3></div><span class="result-pill" id="resultStatusPill">On track</span></div>
+        <div class="result-hero"><div><span class="eyebrow">ESTIMATED EXAM SCORE</span><div class="big-score" id="resultScore">—</div><p class="muted" id="resultGrade">Estimated grade</p></div><div class="result-target"><span>YOUR TARGET</span><strong id="resultTarget">—</strong><small id="resultGap">—</small></div></div>
+        <div class="result-metrics" id="resultMetrics"></div>
+        <div class="panel-heading chart-heading"><div><p class="eyebrow">SCORE COMPARISON</p><h3>Where you stand</h3></div></div><div id="comparisonChart" class="comparison-chart"></div>
+        <div class="disclaimer">This is an approximate planning estimate based on the information entered. It is not a guaranteed result or a scientifically validated prediction. Actual exam performance can vary.</div>
+        <div class="result-actions"><button class="secondary-btn" id="editLatest">Edit this entry</button><button class="primary-btn" id="saveEstimate">Save estimate</button></div>
+      </div>
+    </section>
+
+    <section class="page-section" id="progress">
+      <div class="section-intro"><p class="eyebrow">MY PROGRESS</p><h2>Your progress over time.</h2><p class="muted">Review saved estimates and see how your practice results change.</p></div>
+      <div class="stats-grid compact-stats"><article class="stat-card"><span>Saved records</span><strong id="historyCount">0</strong><small>Estimates on this device</small></article><article class="stat-card"><span>Latest change</span><strong id="historyChange">—</strong><small>Compared with previous estimate</small></article><article class="stat-card"><span>Subjects tracked</span><strong id="subjectCount">0</strong><small>Unique subjects</small></article></div>
+      <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h3>Estimated scores</h3></div></div><div id="historyChart" class="history-chart empty-state">Save at least one estimate to view your trend.</div></article>
+      <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SAVED DATA</p><h3>Estimate history</h3></div><button class="text-button" id="exportData">Export data</button></div><div id="historyList" class="empty-state">No saved estimates yet.</div></article>
+    </section>
+
+    <section class="page-section" id="recommendations">
+      <div class="section-intro"><p class="eyebrow">YOUR NEXT STEPS</p><h2>Recommendations that make sense.</h2><p class="muted">Suggestions are based on the information in your latest saved or calculated estimate.</p></div>
+      <div id="recommendationList" class="recommendation-list empty-state">Calculate an estimate to receive recommendations based on your study information.</div>
+    </section>
+
+    <section class="page-section" id="settings">
+      <div class="section-intro"><p class="eyebrow">SETTINGS</p><h2>Manage your study data.</h2><p class="muted">Your records are stored locally in this browser.</p></div>
+      <article class="panel settings-panel"><h3>Data and privacy</h3><p class="muted">This website does not send your information to a server. Clearing browser data may remove saved records.</p><div class="settings-row"><div><b>Export my records</b><p class="muted">Download a JSON copy of your saved estimates.</p></div><button class="secondary-btn" id="settingsExport">Export data</button></div><div class="settings-row danger-row"><div><b>Delete all records</b><p class="muted">Permanently clear all Studywise records from this browser.</p></div><button class="danger-btn" id="clearData">Delete records</button></div></article>
+      <article class="panel settings-panel"><h3>About the estimator</h3><p class="muted">The estimate uses a transparent weighted formula. It is intended for planning and reflection, not as a prediction of a guaranteed grade.</p><button class="text-button" id="showFormula">View calculation method ↓</button><div id="formulaDetails" class="formula-details hidden"><p><b>Base score:</b> 65% of the available test evidence. Previous tests and practice tests are combined, with practice tests weighted more heavily when available.</p><p><b>Study adjustment:</b> up to 15 points based on weekly study hours, number of study days and homework completion.</p><p><b>Preparation adjustment:</b> up to 5 points based on preparation progress and time remaining.</p><p><b>Trend adjustment:</b> up to 5 points based on the change from earlier to more recent test results.</p><p>The final score is capped between 0% and 100%. Missing test data is not treated as zero; the available test category is used instead.</p></div></article>
+    </section>
+    <footer class="main-footer">Studywise · Built for better study planning <span>All records stay in your browser</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
